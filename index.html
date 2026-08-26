@@ -22,36 +22,46 @@
           <div class="mascot-face">JS</div>
         </div>
         <div>
-          <p class="eyebrow">JavaScript Practice Game</p>
+          <p id="brandEyebrow" class="eyebrow">JavaScript Practice Game</p>
           <h1>Function Quest!</h1>
-          <p class="subtitle">Solve each coding mission in order and help Byte reach the treasure.</p>
+          <p id="brandSubtitle" class="subtitle">Solve each coding mission in order and help Byte reach the treasure.</p>
         </div>
       </div>
 
-      <div class="progress-card" aria-label="Level progress">
-        <div class="progress-top">
-          <span id="progressLabel">Level 1 of 6</span>
-          <span id="starCount">★ 0</span>
+      <div class="header-side">
+        <div class="language-switch" role="group" aria-label="Language">
+          <span class="language-label">🌐</span>
+          <button id="langEn" class="language-option active" type="button" aria-pressed="true">EN</button>
+          <button id="langId" class="language-option" type="button" aria-pressed="false">ID</button>
         </div>
-        <div class="progress-track">
-          <div id="progressFill" class="progress-fill"></div>
-        </div>
-        <div class="level-dots" aria-hidden="true">
-          <span class="level-dot active">1</span>
-          <span class="level-dot locked">2</span>
-          <span class="level-dot locked">3</span>
-          <span class="level-dot locked">4</span>
-          <span class="level-dot locked">5</span>
-          <span class="level-dot locked">6</span>
+
+        <div class="progress-card" aria-label="Level progress">
+          <div class="progress-top">
+            <span id="progressLabel">Level 1 of 6</span>
+            <span id="starCount">★ 0</span>
+          </div>
+          <div class="progress-track">
+            <div id="progressFill" class="progress-fill"></div>
+          </div>
+          <div id="levelDots" class="level-dots" aria-label="Level navigation">
+            <button class="level-dot active" data-level="0" type="button">1</button>
+            <button class="level-dot locked" data-level="1" type="button" disabled>🔒</button>
+            <button class="level-dot locked" data-level="2" type="button" disabled>🔒</button>
+            <button class="level-dot locked" data-level="3" type="button" disabled>🔒</button>
+            <button class="level-dot locked" data-level="4" type="button" disabled>🔒</button>
+            <button class="level-dot locked" data-level="5" type="button" disabled>🔒</button>
+          </div>
+          <p id="levelNavHelp" class="level-nav-help">Completed levels can be opened again.</p>
         </div>
       </div>
     </header>
 
     <section class="quest-layout">
       <aside class="mission-card">
-        <div class="mission-badge">MISSION</div>
+        <div id="missionBadge" class="mission-badge">MISSION</div>
+
         <div class="character-wrap">
-          <div class="character">
+          <div class="character" aria-hidden="true">
             <div class="antenna"></div>
             <div class="head">
               <span class="eye left-eye"></span>
@@ -62,16 +72,16 @@
             <div class="arm arm-left"></div>
             <div class="arm arm-right"></div>
           </div>
-          <div class="speech-bubble" id="speechBubble">Start with a custom function!</div>
+          <div class="speech-bubble" id="speechBubble"></div>
         </div>
 
         <div class="mission-number" id="missionNumber">01</div>
-        <h2 id="levelTitle">Meet the Function</h2>
-        <p id="levelConcept" class="concept-pill">JavaScript Function</p>
+        <h2 id="levelTitle"></h2>
+        <p id="levelConcept" class="concept-pill"></p>
         <p id="levelDescription" class="mission-description"></p>
 
         <div class="rules-box">
-          <strong>Goal</strong>
+          <strong id="goalLabel">Goal</strong>
           <p id="levelGoal"></p>
         </div>
 
@@ -83,8 +93,8 @@
         <div class="panel ide-panel">
           <div class="panel-header">
             <div>
-              <span class="panel-kicker">YOUR CODE</span>
-              <h3>Mini JavaScript IDE</h3>
+              <span id="yourCodeLabel" class="panel-kicker">YOUR CODE</span>
+              <h3 id="ideTitle">Mini JavaScript IDE</h3>
             </div>
             <button id="resetButton" class="tiny-button" type="button">↻ Reset Code</button>
           </div>
@@ -106,7 +116,7 @@
 
           <div class="editor-actions">
             <button id="runButton" class="run-button" type="button">▶ Run Code</button>
-            <span class="keyboard-tip">Tip: press <kbd>Ctrl</kbd> + <kbd>Enter</kbd> to run</span>
+            <span id="keyboardTip" class="keyboard-tip">Tip: press <kbd>Ctrl</kbd> + <kbd>Enter</kbd> to run</span>
           </div>
         </div>
 
@@ -114,8 +124,8 @@
           <div class="panel target-panel">
             <div class="panel-header compact">
               <div>
-                <span class="panel-kicker">MISSION TARGET</span>
-                <h3>Target Output</h3>
+                <span id="missionTargetLabel" class="panel-kicker">MISSION TARGET</span>
+                <h3 id="targetTitle">Target Output</h3>
               </div>
               <span class="target-icon">🎯</span>
             </div>
@@ -125,25 +135,25 @@
           <div class="panel result-panel">
             <div class="panel-header compact">
               <div>
-                <span class="panel-kicker">YOUR RESULT</span>
-                <h3>Output</h3>
+                <span id="yourResultLabel" class="panel-kicker">YOUR RESULT</span>
+                <h3 id="outputTitle">Output</h3>
               </div>
               <span id="resultIcon" class="target-icon">⌨️</span>
             </div>
-            <pre id="actualOutput" class="output-box empty-output">Run your code to see the result...</pre>
+            <pre id="actualOutput" class="output-box empty-output"></pre>
           </div>
         </div>
 
         <div id="feedbackCard" class="feedback-card neutral">
           <div class="feedback-icon" id="feedbackIcon">🧩</div>
           <div>
-            <strong id="feedbackTitle">Mission ready!</strong>
-            <p id="feedbackText">Edit the code, then run it when you are ready.</p>
+            <strong id="feedbackTitle"></strong>
+            <p id="feedbackText"></p>
           </div>
         </div>
 
         <div class="navigation-row">
-          <div class="sequence-note">🔒 Levels unlock only after the current mission is solved.</div>
+          <div id="sequenceNote" class="sequence-note">🔒 Future levels unlock after you solve the current new level.</div>
           <button id="nextButton" class="next-button" type="button" disabled>
             Next Level <span>→</span>
           </button>
@@ -153,11 +163,14 @@
 
     <section id="finishScreen" class="finish-screen hidden">
       <div class="trophy">🏆</div>
-      <p class="eyebrow">QUEST COMPLETE</p>
-      <h2>You cleared all 6 missions!</h2>
-      <p>You practiced simple functions, built-in functions, and JavaScript methods — without parameters or return values.</p>
+      <p id="finishEyebrow" class="eyebrow">QUEST COMPLETE</p>
+      <h2 id="finishTitle">You cleared all 6 missions!</h2>
+      <p id="finishText">You practiced simple functions, built-in functions, and JavaScript methods.</p>
       <div class="finish-stars">★ ★ ★ ★ ★ ★</div>
-      <button id="playAgainButton" class="run-button" type="button">Play Again</button>
+      <div class="finish-actions">
+        <button id="reviewButton" class="secondary-button finish-button" type="button">← Review Levels</button>
+        <button id="playAgainButton" class="run-button" type="button">Play Again</button>
+      </div>
     </section>
   </main>
 

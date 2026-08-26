@@ -64,6 +64,12 @@ button {
   cursor: pointer;
 }
 
+button:focus-visible,
+textarea:focus-visible {
+  outline: 4px solid rgba(38, 123, 168, 0.28);
+  outline-offset: 3px;
+}
+
 .page-shell {
   width: min(1240px, calc(100% - 32px));
   margin: 0 auto;
@@ -74,9 +80,9 @@ button {
 
 .game-header {
   display: grid;
-  grid-template-columns: 1fr 370px;
+  grid-template-columns: 1fr 390px;
   gap: 24px;
-  align-items: stretch;
+  align-items: center;
   margin-bottom: 26px;
 }
 
@@ -142,6 +148,44 @@ h1 {
   font-weight: 700;
 }
 
+.header-side {
+  display: grid;
+  gap: 10px;
+}
+
+.language-switch {
+  justify-self: end;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px;
+  border: 3px solid var(--line);
+  border-radius: 16px;
+  background: var(--paper);
+  box-shadow: 0 5px 0 rgba(38, 50, 56, 0.12);
+}
+
+.language-label {
+  padding: 0 4px 0 3px;
+  font-size: 18px;
+}
+
+.language-option {
+  min-width: 48px;
+  padding: 7px 10px;
+  border: 2px solid transparent;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--ink);
+  font-family: "Baloo 2", cursive;
+  font-weight: 900;
+}
+
+.language-option.active {
+  border-color: var(--line);
+  background: var(--yellow);
+}
+
 .progress-card,
 .panel,
 .mission-card {
@@ -152,8 +196,7 @@ h1 {
 
 .progress-card {
   border-radius: 24px;
-  padding: 17px 18px;
-  align-self: center;
+  padding: 17px 18px 14px;
 }
 
 .progress-top {
@@ -178,7 +221,7 @@ h1 {
 }
 
 .progress-fill {
-  width: 25%;
+  width: 16.666%;
   height: 100%;
   background: var(--green);
   transition: width 0.35s ease;
@@ -192,15 +235,23 @@ h1 {
 }
 
 .level-dot {
-  width: 34px;
-  height: 34px;
+  width: 38px;
+  height: 38px;
+  padding: 0;
   border-radius: 50%;
   border: 3px solid var(--line);
   display: grid;
   place-items: center;
   font-family: "Baloo 2", cursive;
-  font-weight: 800;
+  font-weight: 900;
   background: white;
+  color: var(--ink);
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.level-dot:not(:disabled):hover {
+  transform: translateY(-3px);
+  box-shadow: 0 4px 0 rgba(38, 50, 56, 0.18);
 }
 
 .level-dot.active {
@@ -212,9 +263,22 @@ h1 {
   background: var(--green);
 }
 
+.level-dot.available {
+  background: #eaf7ff;
+}
+
 .level-dot.locked {
   color: #9aa4a9;
   background: #eef1f2;
+  cursor: not-allowed;
+}
+
+.level-nav-help {
+  margin: 9px 0 0;
+  text-align: center;
+  color: #6b777d;
+  font-size: 11px;
+  font-weight: 800;
 }
 
 .quest-layout {
@@ -737,6 +801,18 @@ kbd {
   color: #d49000;
 }
 
+.finish-actions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.finish-button {
+  width: auto;
+  min-width: 150px;
+}
+
 .hidden {
   display: none !important;
 }
@@ -814,6 +890,10 @@ kbd {
   .game-header {
     gap: 16px;
   }
+
+  .language-switch {
+    justify-self: start;
+  }
 }
 
 @media (max-width: 690px) {
@@ -862,13 +942,10 @@ kbd {
     min-height: 280px;
     font-size: 14px;
   }
-}
 
-/* Six-mission progress track */
-@media (max-width: 420px) {
   .level-dot {
-    width: 30px;
-    height: 30px;
-    font-size: 13px;
+    width: 34px;
+    height: 34px;
+    font-size: 14px;
   }
 }
