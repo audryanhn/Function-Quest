@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Function Quest — JavaScript Game</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="decor decor-star star-one">★</div>
+  <div class="decor decor-star star-two">★</div>
+  <div class="decor decor-circle circle-one"></div>
+  <div class="decor decor-circle circle-two"></div>
+
+  <main class="page-shell">
+    <header class="game-header">
+      <div class="brand">
+        <div class="brand-mascot" aria-hidden="true">
+          <div class="mascot-face">JS</div>
+        </div>
+        <div>
+          <p class="eyebrow">JavaScript Practice Game</p>
+          <h1>Function Quest!</h1>
+          <p class="subtitle">Solve each coding mission in order and help Byte reach the treasure.</p>
+        </div>
+      </div>
+
+      <div class="progress-card" aria-label="Level progress">
+        <div class="progress-top">
+          <span id="progressLabel">Level 1 of 6</span>
+          <span id="starCount">★ 0</span>
+        </div>
+        <div class="progress-track">
+          <div id="progressFill" class="progress-fill"></div>
+        </div>
+        <div class="level-dots" aria-hidden="true">
+          <span class="level-dot active">1</span>
+          <span class="level-dot locked">2</span>
+          <span class="level-dot locked">3</span>
+          <span class="level-dot locked">4</span>
+          <span class="level-dot locked">5</span>
+          <span class="level-dot locked">6</span>
+        </div>
+      </div>
+    </header>
+
+    <section class="quest-layout">
+      <aside class="mission-card">
+        <div class="mission-badge">MISSION</div>
+        <div class="character-wrap">
+          <div class="character">
+            <div class="antenna"></div>
+            <div class="head">
+              <span class="eye left-eye"></span>
+              <span class="eye right-eye"></span>
+              <span class="smile"></span>
+            </div>
+            <div class="body">JS</div>
+            <div class="arm arm-left"></div>
+            <div class="arm arm-right"></div>
+          </div>
+          <div class="speech-bubble" id="speechBubble">Start with a custom function!</div>
+        </div>
+
+        <div class="mission-number" id="missionNumber">01</div>
+        <h2 id="levelTitle">Meet the Function</h2>
+        <p id="levelConcept" class="concept-pill">JavaScript Function</p>
+        <p id="levelDescription" class="mission-description"></p>
+
+        <div class="rules-box">
+          <strong>Goal</strong>
+          <p id="levelGoal"></p>
+        </div>
+
+        <button id="hintButton" class="secondary-button" type="button">💡 Show Hint</button>
+        <div id="hintBox" class="hint-box hidden"></div>
+      </aside>
+
+      <section class="workspace">
+        <div class="panel ide-panel">
+          <div class="panel-header">
+            <div>
+              <span class="panel-kicker">YOUR CODE</span>
+              <h3>Mini JavaScript IDE</h3>
+            </div>
+            <button id="resetButton" class="tiny-button" type="button">↻ Reset Code</button>
+          </div>
+
+          <div class="editor-wrap">
+            <div class="editor-toolbar">
+              <span class="editor-dot dot-red"></span>
+              <span class="editor-dot dot-yellow"></span>
+              <span class="editor-dot dot-green"></span>
+              <span class="filename">mission.js</span>
+            </div>
+            <textarea
+              id="codeEditor"
+              class="code-editor"
+              spellcheck="false"
+              aria-label="JavaScript code editor"
+            ></textarea>
+          </div>
+
+          <div class="editor-actions">
+            <button id="runButton" class="run-button" type="button">▶ Run Code</button>
+            <span class="keyboard-tip">Tip: press <kbd>Ctrl</kbd> + <kbd>Enter</kbd> to run</span>
+          </div>
+        </div>
+
+        <div class="output-grid">
+          <div class="panel target-panel">
+            <div class="panel-header compact">
+              <div>
+                <span class="panel-kicker">MISSION TARGET</span>
+                <h3>Target Output</h3>
+              </div>
+              <span class="target-icon">🎯</span>
+            </div>
+            <pre id="targetOutput" class="output-box target-output"></pre>
+          </div>
+
+          <div class="panel result-panel">
+            <div class="panel-header compact">
+              <div>
+                <span class="panel-kicker">YOUR RESULT</span>
+                <h3>Output</h3>
+              </div>
+              <span id="resultIcon" class="target-icon">⌨️</span>
+            </div>
+            <pre id="actualOutput" class="output-box empty-output">Run your code to see the result...</pre>
+          </div>
+        </div>
+
+        <div id="feedbackCard" class="feedback-card neutral">
+          <div class="feedback-icon" id="feedbackIcon">🧩</div>
+          <div>
+            <strong id="feedbackTitle">Mission ready!</strong>
+            <p id="feedbackText">Edit the code, then run it when you are ready.</p>
+          </div>
+        </div>
+
+        <div class="navigation-row">
+          <div class="sequence-note">🔒 Levels unlock only after the current mission is solved.</div>
+          <button id="nextButton" class="next-button" type="button" disabled>
+            Next Level <span>→</span>
+          </button>
+        </div>
+      </section>
+    </section>
+
+    <section id="finishScreen" class="finish-screen hidden">
+      <div class="trophy">🏆</div>
+      <p class="eyebrow">QUEST COMPLETE</p>
+      <h2>You cleared all 6 missions!</h2>
+      <p>You practiced simple functions, built-in functions, and JavaScript methods — without parameters or return values.</p>
+      <div class="finish-stars">★ ★ ★ ★ ★ ★</div>
+      <button id="playAgainButton" class="run-button" type="button">Play Again</button>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
